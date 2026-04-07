@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: easypaisa-payment-link
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EASYPAY_ENV
+        value: production
+      - key: DEFAULT_PAYMENT_METHOD
+        value: CC_PAYMENT_METHOD
+      - key: PAYMENT_EXPIRY_MINUTES
+        value: 60
+      - key: EASYPAY_DEBUG
+        value: false
+      - key: TRUST_PROXY
+        value: true
